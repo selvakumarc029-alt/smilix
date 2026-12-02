@@ -1,3 +1,4 @@
+const dns = require('dns');
 const mongoose = require('mongoose');
 
 let memoryServer = null;
@@ -11,9 +12,12 @@ async function connectDB() {
   const mongoUri = process.env.MONGO_URI;
 
   if (mongoUri && mongoUri !== 'memory') {
+    if (mongoUri.startsWith('mongodb+srv://')) {
+      dns.setServers(['8.8.8.8', '1.1.1.1']);
+    }
     try {
       const conn = await mongoose.connect(mongoUri, {
-        serverSelectionTimeoutMS: 3000,
+        serverSelectionTimeoutMS: 10000,
       });
       console.log(`MongoDB connected: ${conn.connection.host}`);
       return { isMemory: false };

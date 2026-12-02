@@ -486,7 +486,7 @@ export default function Home() {
             {treatments.map((t) => (
               <div
                 key={t._id || t.slug}
-                className="group flex flex-col justify-between rounded-2xl border border-sky-100 bg-white p-5 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#147B8C] hover:shadow-lg"
+                className="treatment-curtain-card group flex flex-col justify-between rounded-[20px] border border-sky-200 bg-white p-5 text-center shadow-sm hover:-translate-y-1 hover:border-[#0B253A] hover:shadow-xl"
               >
                 <div>
                   <Link
@@ -500,11 +500,11 @@ export default function Home() {
                     />
                   </Link>
                   <Link to={`/treatments/${t.slug}`}>
-                    <h3 className="mt-4 text-base font-bold leading-snug text-[#0B253A] group-hover:text-[#0E6278]">
+                    <h3 className="mt-4 text-base font-bold leading-snug text-[#0B253A] transition-colors duration-300 group-hover:text-white">
                       {t.title}
                     </h3>
                   </Link>
-                  <p className="mt-2 line-clamp-2 text-sm text-slate-600">
+                  <p className="mt-2 line-clamp-2 text-sm text-slate-600 transition-colors duration-300 group-hover:text-sky-100">
                     {t.shortDescription}
                   </p>
                 </div>
