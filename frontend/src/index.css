@@ -1,0 +1,381 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --smilix-teal: #0d9488;
+    --smilix-teal-dark: #0f766e;
+    --smilix-sky: #0ea5e9;
+    --smilix-sky-soft: #f0f9ff;
+    --smilix-navy: #0f172a;
+  }
+
+  html {
+    font-size: 17px;
+    scroll-behavior: smooth;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 18.5px;
+    }
+  }
+
+  html,
+  body {
+    font-family: 'Forum', Georgia, serif;
+    font-weight: 700;
+    font-synthesis: weight;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Caudex', Georgia, serif;
+    font-weight: 700;
+  }
+}
+
+/* Smooth fade-up entrance animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Image hover sheen sweep inspired by modern luxury dental clinics */
+.image-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-sheen::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.image-sheen:hover::after {
+  left: 130%;
+}
+
+/* Continuous left-to-right marquee for patient reviews */
+@keyframes marquee-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-ltr {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 85s linear infinite;
+}
+
+.animate-marquee-ltr:hover {
+  animation-play-state: paused;
+}
+
+/* Gooey Liquid Blob Button Animation */
+.blob-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: color 0.45s ease, transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.blob-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.blob-btn--primary,
+.blob-btn--outline {
+  background-color: #ffffff;
+  color: #0e6278;
+  border: 1.5px solid #0e6278;
+}
+
+.blob-btn--primary:hover:not(:disabled),
+.blob-btn--outline:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+.blob-btn__inner {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.blob-btn__blobs {
+  position: relative;
+  display: block;
+  height: 100%;
+  filter: url('#gooey-blob');
+}
+
+.blob-btn__blob {
+  position: absolute;
+  top: 2px;
+  width: 28%;
+  height: 100%;
+  border-radius: 100%;
+  transform: translate3d(0, 155%, 0) scale(1.7);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blob-btn--primary .blob-btn__blob,
+.blob-btn--outline .blob-btn__blob {
+  background-color: #0e6278;
+}
+
+.blob-btn__blob:nth-child(1) {
+  left: -2%;
+  transition-delay: 0s;
+}
+
+.blob-btn__blob:nth-child(2) {
+  left: 26%;
+  transition-delay: 0.08s;
+}
+
+.blob-btn__blob:nth-child(3) {
+  left: 54%;
+  transition-delay: 0.16s;
+}
+
+.blob-btn__blob:nth-child(4) {
+  left: 82%;
+  transition-delay: 0.24s;
+}
+
+.blob-btn:hover:not(:disabled) .blob-btn__blob,
+.blob-btn:focus-visible:not(:disabled) .blob-btn__blob {
+  transform: translate3d(0, 0, 0) scale(1.7);
+}
+
+/* Footer Social Icon Hover Animations (adapted from CodePen WoJGRK) */
+.icon-anim {
+  --icon-size: 38px;
+  --icon-bg: #0a4a63;
+  --icon-color: #0ea5e9;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.icon-anim svg {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.25s ease;
+}
+
+.icon-anim:hover svg {
+  transform: scale(1.1);
+}
+
+.icon-anim--light {
+  --icon-bg: #ffffff;
+  color: var(--icon-color);
+  transition: color 0.3s ease;
+}
+
+.icon-anim--light:hover {
+  color: #ffffff;
+}
+
+.icon-anim::before,
+.icon-anim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+/* 1. Fill inward */
+.icon-fill::before {
+  transition-duration: 0.45s;
+  box-shadow: inset 0 0 0 1.5px var(--icon-color);
+}
+.icon-fill:hover::before {
+  box-shadow: inset 0 0 0 var(--icon-size) var(--icon-color);
+}
+
+/* 2. Enter from left */
+.icon-enter::after {
+  box-shadow: inset 0 0 0 1.5px var(--icon-color);
+}
+.icon-enter::before {
+  border-radius: 50%;
+  background: var(--icon-color);
+  transform: translateX(-100%);
+}
+.icon-enter:hover::before {
+  transform: translateX(0);
+}
+
+/* 3. Expand from center */
+.icon-expand::after {
+  box-shadow: inset 0 0 0 1.5px var(--icon-color);
+}
+.icon-expand::before {
+  background: var(--icon-color);
+  box-shadow: inset 0 0 0 var(--icon-size) var(--icon-bg);
+}
+.icon-expand:hover::before {
+  box-shadow: inset 0 0 0 1.5px var(--icon-bg);
+}
+
+/* 4. Collapse top & bottom */
+.icon-collapse::before {
+  border-radius: 0;
+}
+.icon-collapse:hover::before {
+  box-shadow: inset 0 19px 0 0 var(--icon-color),
+    inset 0 -19px 0 0 var(--icon-color);
+}
+.icon-collapse::after {
+  box-shadow: inset 0 0 0 1.5px var(--icon-color);
+}
+
+/* 5. Diagonal rotate sweep */
+.icon-rotate {
+  box-shadow: inset 0 0 0 1.5px var(--icon-color);
+}
+.icon-rotate::before,
+.icon-rotate::after {
+  border: 0px solid transparent;
+}
+.icon-rotate:hover::before {
+  transition: border-top-width 0.3s ease, border-top-color 0.3s ease;
+  border-width: var(--icon-size);
+  border-top-color: var(--icon-color);
+}
+.icon-rotate:hover::after {
+  transition: border-left-width 0.3s ease, border-left-color 0.3s ease;
+  border-width: var(--icon-size);
+  border-left-color: var(--icon-color);
+}
+.icon-rotate:hover {
+  transition: background 0.001s ease 0.3s;
+  background: var(--icon-color);
+}
+
+/* Dribbble 5-Star Review Arc & Staggered Springy Pop Animation */
+@keyframes star-pop-arc {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.3) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(var(--star-y, 0px)) scale(1.2) rotate(calc(var(--star-rot, 0deg) + 6deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(var(--star-y, 0px)) scale(1) rotate(var(--star-rot, 0deg));
+  }
+}
+
+.star-arc-item {
+  opacity: 0;
+  transform: translateY(var(--star-y, 0px)) rotate(var(--star-rot, 0deg));
+  animation: star-pop-arc 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: calc(var(--star-idx, 0) * 90ms);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.star-arc-group:hover .star-arc-item {
+  transform: translateY(calc(var(--star-y, 0px) - 5px)) scale(1.18) rotate(calc(var(--star-rot, 0deg) + 8deg));
+  transition-delay: calc(var(--star-idx, 0) * 45ms);
+}
+
+.review-card:hover .review-star-item {
+  transform: translateY(-2px) scale(1.16) rotate(6deg);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--star-idx, 0) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-arc-item {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* Appointment 4-Step Process Box Bottom-Left Circular Sweep Fill */
+.process-icon-box {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s ease, color 0.4s ease;
+}
+
+.process-icon-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #0b253a;
+  clip-path: circle(0% at 0% 100%);
+  transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.process-step:hover .process-icon-box::before,
+.process-icon-box:hover::before {
+  clip-path: circle(150% at 0% 100%);
+}
+
+.process-step:hover .process-icon-box,
+.process-icon-box:hover {
+  color: #ffffff;
+  border-color: #0b253a;
+}
+
+.process-icon-box svg {
+  position: relative;
+  z-index: 1;
+}
