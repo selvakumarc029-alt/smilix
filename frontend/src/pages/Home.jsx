@@ -274,11 +274,11 @@ export default function Home() {
     api
       .get('/treatments')
       .then((res) => setTreatments(res.data?.data || []))
-      .catch(() => {});
+      .catch(() => { });
     api
       .get('/doctors')
       .then((res) => setDoctors(res.data?.data || []))
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const currentHero = HERO_SLIDES[heroIndex];
@@ -312,53 +312,53 @@ export default function Home() {
           </svg>
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-24">
-          <div className="max-w-xl animate-fade-up">
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:py-24">
+          <div className="max-w-xl animate-fade-up text-center lg:text-left">
             {/* Eyebrow with horizontal flanking lines */}
-            <div className="flex items-center gap-3 text-sm font-bold tracking-wide text-[#0E6278]">
+            <div className="flex items-center justify-center gap-3 text-xs font-bold tracking-wide text-[#0E6278] sm:text-sm lg:justify-start">
               <span className="h-px w-8 bg-sky-300" />
               <span>{currentHero.eyebrow}</span>
               <span className="h-px w-8 bg-sky-300" />
             </div>
 
-            <h1 className="mt-4 text-4xl font-extrabold leading-[1.12] tracking-tight text-[#0B253A] sm:text-5xl lg:text-[56px]">
+            <h1 className="mt-4 text-3xl font-extrabold leading-[1.14] tracking-tight text-[#0B253A] sm:text-5xl lg:text-[56px]">
               {currentHero.titleTop}
               <span className="block text-[#147B8C]">{currentHero.titleBottom}</span>
             </h1>
 
-            <p className="mt-4 text-lg font-medium text-slate-700 sm:text-xl">
+            <p className="mt-4 text-base font-medium text-slate-700 sm:text-xl">
               {currentHero.subtitle}
             </p>
 
             {/* 3 Inline Trust Badges */}
-            <div className="mt-8 flex flex-wrap items-center gap-7">
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#0E6278] shadow-sm">
-                  <Sparkles className="h-6 w-6" />
+            <div className="mt-7 grid grid-cols-3 gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-7 lg:justify-start">
+              <div className="flex flex-col items-center gap-1.5 text-center sm:flex-row sm:gap-3 sm:text-left">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0E6278] shadow-sm sm:h-12 sm:w-12">
+                  <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
-                <span className="text-sm font-bold leading-tight text-[#0B253A]">
+                <span className="text-xs font-bold leading-tight text-[#0B253A] sm:text-sm">
                   Expert
                   <br />
                   Doctors
                 </span>
               </div>
 
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#147B8C] shadow-sm">
-                  <ShieldCheck className="h-6 w-6" />
+              <div className="flex flex-col items-center gap-1.5 text-center sm:flex-row sm:gap-3 sm:text-left">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#147B8C] shadow-sm sm:h-12 sm:w-12">
+                  <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
-                <span className="text-sm font-bold leading-tight text-[#0B253A]">
+                <span className="text-xs font-bold leading-tight text-[#0B253A] sm:text-sm">
                   Modern
                   <br />
                   Technology
                 </span>
               </div>
 
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#0EA5E9] shadow-sm">
-                  <Heart className="h-6 w-6 fill-current" />
+              <div className="flex flex-col items-center gap-1.5 text-center sm:flex-row sm:gap-3 sm:text-left">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0EA5E9] shadow-sm sm:h-12 sm:w-12">
+                  <Heart className="h-5 w-5 fill-current sm:h-6 sm:w-6" />
                 </div>
-                <span className="text-sm font-bold leading-tight text-[#0B253A]">
+                <span className="text-xs font-bold leading-tight text-[#0B253A] sm:text-sm">
                   Personalized
                   <br />
                   Care
@@ -387,11 +387,10 @@ export default function Home() {
                 type="button"
                 aria-label={`Hero slide ${idx + 1}`}
                 onClick={() => setHeroIndex(idx)}
-                className={`h-2.5 rounded-full transition-all ${
-                  heroIndex === idx
-                    ? 'w-7 bg-[#0E6278]'
-                    : 'w-2.5 bg-sky-300 hover:bg-sky-400'
-                }`}
+                className={`h-2.5 rounded-full transition-all ${heroIndex === idx
+                  ? 'w-7 bg-[#0E6278]'
+                  : 'w-2.5 bg-sky-300 hover:bg-sky-400'
+                  }`}
               />
             ))}
           </div>
@@ -399,11 +398,11 @@ export default function Home() {
       </section>
 
       {/* 2. ABOUT SMILIX DENTAL + MISSION & VISION (3-Column Section) */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-        <div className="grid grid-cols-1 items-center gap-10 rounded-[28px] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 items-center gap-7 rounded-[24px] bg-white p-5 shadow-sm sm:gap-10 sm:rounded-[28px] sm:p-10 lg:grid-cols-12">
           {/* Left: Auto-playing Clinic Video */}
           <div className="relative lg:col-span-4">
-            <div className="overflow-hidden rounded-2xl border border-sky-100 bg-slate-950 shadow-md">
+            <div className="overflow-hidden rounded-2xl bg-white shadow-md">
               <video
                 src="/videos/smilix-about.mp4"
                 autoPlay
@@ -412,35 +411,37 @@ export default function Home() {
                 playsInline
                 controls={false}
                 disablePictureInPicture
-                className="pointer-events-none h-72 w-full origin-right scale-[1.06] object-cover sm:h-80"
+                className="pointer-events-none h-60 w-full origin-center scale-[1.12] object-cover sm:h-80"
               />
             </div>
           </div>
 
           {/* Middle: About Copy */}
-          <div className="lg:col-span-4">
-            <span className="text-sm font-bold tracking-wider text-[#147B8C] uppercase">
+          <div className="text-center lg:col-span-4 lg:text-left">
+            <span className="text-xs font-bold tracking-wider text-[#147B8C] uppercase sm:text-sm">
               About Smilix Dental
             </span>
-            <h2 className="mt-2 text-3xl font-extrabold leading-snug text-[#0B253A]">
+            <h2 className="mt-2 text-2xl font-extrabold leading-snug text-[#0B253A] sm:text-3xl">
               Your Trusted Dental Care Partner in Navalur, Chennai
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-base">
               At Smilix Dental Multispeciality Hospital, we are committed to providing
               world-class dental care with advanced technology, experienced specialists
               and a patient-first approach.
             </p>
-            <BlobButton
-              to="/about"
-              variant="outline"
-              className="mt-6 px-6 py-3 text-sm font-bold"
-            >
-              Know More <ArrowRight className="h-4 w-4" />
-            </BlobButton>
+            <div className="mt-5 flex justify-center sm:mt-6 lg:justify-start">
+              <BlobButton
+                to="/about"
+                variant="outline"
+                className="px-6 py-3 text-sm font-bold"
+              >
+                Know More <ArrowRight className="h-4 w-4" />
+              </BlobButton>
+            </div>
           </div>
 
           {/* Right: Mission & Vision */}
-          <div className="space-y-8 border-t border-slate-100 pt-8 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+          <div className="space-y-6 border-t border-slate-100 pt-6 sm:space-y-8 sm:pt-8 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             <div className="flex items-start gap-4">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sky-50 text-[#0EA5E9]">
                 <Target className="h-7 w-7" />
@@ -469,20 +470,20 @@ export default function Home() {
       </section>
 
       {/* 3. OUR TREATMENTS — Comprehensive Dental Solutions */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
-        <div className="rounded-[28px] bg-white p-6 shadow-sm sm:p-10">
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-12">
+        <div className="rounded-[24px] bg-white p-5 shadow-sm sm:rounded-[28px] sm:p-10">
           <div className="text-center">
-            <div className="inline-flex items-center gap-3 text-sm font-bold tracking-wider text-[#147B8C] uppercase">
+            <div className="inline-flex items-center gap-3 text-xs font-bold tracking-wider text-[#147B8C] uppercase sm:text-sm">
               <span className="h-px w-8 bg-sky-200" />
               <span>Our Treatments</span>
               <span className="h-px w-8 bg-sky-200" />
             </div>
-            <h2 className="mt-2 text-3xl font-extrabold text-[#0B253A] sm:text-4xl">
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0B253A] sm:text-4xl">
               Comprehensive Dental Solutions
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-7 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
             {treatments.map((t) => (
               <div
                 key={t._id || t.slug}
@@ -491,12 +492,12 @@ export default function Home() {
                 <div>
                   <Link
                     to={`/treatments/${t.slug}`}
-                    className="image-sheen block h-52 overflow-hidden rounded-xl bg-white"
+                    className="image-sheen block aspect-[4/3] w-full overflow-hidden rounded-xl bg-sky-50"
                   >
                     <img
                       src={t.image}
                       alt={t.title}
-                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
                   </Link>
                   <Link to={`/treatments/${t.slug}`}>
@@ -523,20 +524,20 @@ export default function Home() {
       </section>
 
       {/* 4. OUR EXPERT DOCTORS — Meet Our Specialists */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
-        <div className="rounded-[28px] bg-white p-6 shadow-sm sm:p-10">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
+        <div className="rounded-[24px] bg-white p-5 shadow-sm sm:rounded-[28px] sm:p-10">
           <div className="text-center">
-            <div className="inline-flex items-center gap-3 text-sm font-bold tracking-wider text-[#147B8C] uppercase">
+            <div className="inline-flex items-center gap-3 text-xs font-bold tracking-wider text-[#147B8C] uppercase sm:text-sm">
               <span className="h-px w-8 bg-sky-200" />
               <span>Our Expert Doctors</span>
               <span className="h-px w-8 bg-sky-200" />
             </div>
-            <h2 className="mt-2 text-3xl font-extrabold text-[#0B253A] sm:text-4xl">
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0B253A] sm:text-4xl">
               Meet Our Specialists
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {doctors.map((doc) => (
               <div
                 key={doc._id || doc.slug}
@@ -575,7 +576,7 @@ export default function Home() {
             ))}
 
             {/* Promo Card: Expert Care. Beautiful Smiles. */}
-            <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#E6F4FA] to-[#D4EEFA] p-8">
+            <div className="relative flex flex-col items-center justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#E6F4FA] to-[#D4EEFA] p-6 text-center sm:items-start sm:p-8 sm:text-left">
               <svg
                 viewBox="0 0 100 100"
                 fill="none"
@@ -613,19 +614,19 @@ export default function Home() {
       </section>
 
       {/* 5. FULL-WIDTH ANIMATED PATIENT REVIEWS MARQUEE (Left-to-Right) */}
-      <section className="w-full overflow-hidden py-14">
+      <section className="w-full overflow-hidden py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6">
-          <div className="inline-flex items-center gap-3 text-sm font-bold tracking-wider text-[#147B8C] uppercase">
+          <div className="inline-flex items-center gap-3 text-xs font-bold tracking-wider text-[#147B8C] uppercase sm:text-sm">
             <span className="h-px w-8 bg-sky-200" />
             <span>What Our Patients Say</span>
             <span className="h-px w-8 bg-sky-200" />
           </div>
-          <h2 className="mt-2 text-3xl font-extrabold text-[#0B253A] sm:text-4xl">
+          <h2 className="mt-2 text-2xl font-extrabold text-[#0B253A] sm:text-4xl">
             Trusted by Thousands
           </h2>
 
           {/* Dribbble-Inspired Arced 5-Star Animated Trust Badge Above Reviews */}
-          <div className="star-arc-group mx-auto mt-6 inline-flex flex-col items-center rounded-2xl border border-sky-100 bg-white px-7 py-4 shadow-sm">
+          <div className="star-arc-group mx-auto mt-5 inline-flex flex-col items-center rounded-2xl border border-sky-100 bg-white px-5 py-3.5 shadow-sm sm:mt-6 sm:px-7 sm:py-4">
             <div className="flex items-center gap-2.5 pb-1">
               {[
                 { y: '5px', rot: '-10deg' },
@@ -654,12 +655,12 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mt-10 w-full overflow-hidden">
-          <div className="animate-marquee-ltr flex gap-6 px-4">
+        <div className="mt-7 w-full overflow-hidden sm:mt-10">
+          <div className="animate-marquee-ltr flex gap-4 px-4 sm:gap-6">
             {[...TESTIMONIALS, ...TESTIMONIALS].map((item, idx) => (
               <div
                 key={`${item.name}-${idx}`}
-                className="review-card flex w-[340px] shrink-0 flex-col justify-between rounded-2xl border border-sky-100 bg-white p-6 shadow-sm sm:w-[420px]"
+                className="review-card flex w-[280px] shrink-0 flex-col justify-between rounded-2xl border border-sky-100 bg-white p-5 shadow-sm sm:w-[420px] sm:p-6"
               >
                 {/* Profile Picture & Name ABOVE */}
                 <div className="flex items-center gap-3.5 border-b border-slate-100 pb-4">
@@ -687,11 +688,10 @@ export default function Home() {
                           <Star
                             key={i}
                             style={{ '--star-idx': i }}
-                            className={`review-star-item h-4 w-4 ${
-                              i < item.rating
-                                ? 'fill-current text-amber-400'
-                                : 'text-slate-300'
-                            }`}
+                            className={`review-star-item h-4 w-4 ${i < item.rating
+                              ? 'fill-current text-amber-400'
+                              : 'text-slate-300'
+                              }`}
                           />
                         ))}
                       </div>
@@ -713,10 +713,10 @@ export default function Home() {
       </section>
 
       {/* 6. CLINIC TIMINGS, EMERGENCY CONTACT & FINAL CTA */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <section className="mx-auto max-w-7xl px-4 pb-12 pt-4 sm:px-6 sm:pb-20 sm:pt-6">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
           {/* Clinic Timings & Emergency Contact */}
-          <div className="flex flex-col justify-center rounded-2xl bg-[#E8F6FC] p-8 shadow-sm sm:p-10 lg:col-span-6">
+          <div className="flex flex-col justify-center rounded-2xl bg-[#E8F6FC] p-6 shadow-sm sm:p-10 lg:col-span-6">
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#147B8C] shadow-sm">
                 <Clock className="h-6 w-6" />
@@ -725,16 +725,16 @@ export default function Home() {
                 <h3 className="text-lg font-extrabold text-[#0B253A]">
                   Clinic Timings
                 </h3>
-                <p className="mt-1.5 text-base font-medium text-slate-700">
+                <p className="mt-1.5 text-sm font-medium text-slate-700 sm:text-base">
                   Mon – Sat : 9:30 AM – 8:30 PM
                 </p>
-                <p className="text-base font-medium text-slate-700">
+                <p className="text-sm font-medium text-slate-700 sm:text-base">
                   Sunday : 10:00 AM – 2:00 PM
                 </p>
               </div>
             </div>
 
-            <div className="my-6 h-px bg-sky-200/80" />
+            <div className="my-5 h-px bg-sky-200/80 sm:my-6" />
 
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#147B8C] shadow-sm">
@@ -747,13 +747,13 @@ export default function Home() {
                 <div className="mt-1.5 flex flex-wrap gap-x-6 gap-y-1">
                   <a
                     href="tel:+917550320327"
-                    className="text-xl font-extrabold text-[#0B253A] hover:text-[#0E6278]"
+                    className="text-lg font-extrabold text-[#0B253A] hover:text-[#0E6278] sm:text-xl"
                   >
                     +91 75503 20327
                   </a>
                   <a
                     href="tel:+917550326555"
-                    className="text-xl font-bold text-[#147B8C] hover:text-[#0E6278]"
+                    className="text-lg font-bold text-[#147B8C] hover:text-[#0E6278] sm:text-xl"
                   >
                     +91 75503 26555
                   </a>
@@ -763,30 +763,32 @@ export default function Home() {
           </div>
 
           {/* Ready for a Healthier Smile? */}
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#E6F4FA] to-[#D6EFFA] p-8 shadow-sm sm:flex-row sm:items-center sm:p-10 lg:col-span-6">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#E6F4FA] to-[#D6EFFA] p-6 text-center shadow-sm sm:flex-row sm:items-center sm:p-10 sm:text-left lg:col-span-6">
             <div className="relative z-10 sm:w-3/5">
-              <h3 className="text-3xl font-extrabold leading-snug text-[#0E6278]">
+              <h3 className="text-2xl font-extrabold leading-snug text-[#0E6278] sm:text-3xl">
                 Ready for a
                 <br />
                 Healthier Smile?
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-slate-700">
+              <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
                 Book your appointment now and take the first step towards a brighter
                 smile.
               </p>
-              <BlobButton
-                to="/book-appointment"
-                className="mt-6 px-7 py-3.5 text-base font-semibold shadow-sm"
-              >
-                Book Appointment <ArrowRight className="h-5 w-5" />
-              </BlobButton>
+              <div className="mt-5 flex justify-center sm:mt-6 sm:justify-start">
+                <BlobButton
+                  to="/book-appointment"
+                  className="px-7 py-3.5 text-base font-semibold shadow-sm"
+                >
+                  Book Appointment <ArrowRight className="h-5 w-5" />
+                </BlobButton>
+              </div>
             </div>
 
             <div className="mt-6 sm:mt-0 sm:w-2/5">
               <img
                 src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80"
                 alt="Happy Dental Patient"
-                className="mx-auto h-48 w-48 rounded-2xl object-cover object-top shadow-md sm:h-56 sm:w-full"
+                className="mx-auto h-52 w-52 rounded-2xl object-cover object-top shadow-md sm:h-56 sm:w-full"
               />
             </div>
           </div>

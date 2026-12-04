@@ -325,33 +325,124 @@ export default function AdminDashboard() {
       doctorsCount={doctors.length}
       servicesCount={services.length}
     >
-      {/* KPI Cards */}
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-5">
-        {[
-          { label: 'Total Bookings', value: stats.total, color: 'text-slate-900' },
-          { label: 'Pending', value: stats.Pending, color: 'text-amber-600' },
-          { label: 'Confirmed', value: stats.Confirmed, color: 'text-sky-600' },
-          { label: 'Completed', value: stats.Completed, color: 'text-emerald-600' },
-          { label: 'Cancelled', value: stats.Cancelled, color: 'text-rose-600' },
-        ].map((kpi) => (
-          <div
-            key={kpi.label}
-            className="rounded-2xl border border-sky-100 bg-white p-5 shadow-2xs"
-          >
-            <span className="text-xs font-semibold text-slate-500">{kpi.label}</span>
-            <div className={`mt-1 text-3xl font-extrabold ${kpi.color}`}>
-              {kpi.value}
+      {/* Tab-Specific KPI Cards */}
+      {(activeTab === 'overview' || activeTab === 'appointments') && (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5">
+          {[
+            { label: 'Total Bookings', value: stats.total, color: 'text-slate-900' },
+            { label: 'Pending', value: stats.Pending, color: 'text-amber-600' },
+            { label: 'Confirmed', value: stats.Confirmed, color: 'text-sky-600' },
+            { label: 'Completed', value: stats.Completed, color: 'text-emerald-600' },
+            { label: 'Cancelled', value: stats.Cancelled, color: 'text-rose-600' },
+          ].map((kpi, idx) => (
+            <div
+              key={kpi.label}
+              className={`rounded-2xl border border-sky-100 bg-white p-4 shadow-2xs sm:p-5 ${idx === 0 ? 'col-span-2 sm:col-span-1' : ''
+                }`}
+            >
+              <span className="text-xs font-semibold text-slate-500">{kpi.label}</span>
+              <div className={`mt-1 text-2xl font-extrabold sm:text-3xl ${kpi.color}`}>
+                {kpi.value}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 'doctors' && (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+          {[
+            { label: 'Total Doctors', value: doctors.length, color: 'text-[#0B253A]' },
+            {
+              label: 'Specializations',
+              value: new Set(doctors.map((d) => d.specialization).filter(Boolean)).size,
+              color: 'text-[#0E6278]',
+            },
+            {
+              label: 'Avg. Experience',
+              value: doctors.length
+                ? `${Math.round(
+                  doctors.reduce((sum, d) => sum + (Number(d.experienceYears) || 0), 0) /
+                  doctors.length
+                )} yrs`
+                : '0 yrs',
+              color: 'text-sky-600',
+            },
+          ].map((kpi, idx) => (
+            <div
+              key={kpi.label}
+              className={`rounded-2xl border border-sky-100 bg-white p-4 shadow-2xs sm:p-5 ${idx === 0 ? 'col-span-2 sm:col-span-1' : ''
+                }`}
+            >
+              <span className="text-xs font-semibold text-slate-500">{kpi.label}</span>
+              <div className={`mt-1 text-2xl font-extrabold sm:text-3xl ${kpi.color}`}>
+                {kpi.value}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 'services' && (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+          {[
+            { label: 'Total Services', value: services.length, color: 'text-[#0B253A]' },
+            {
+              label: 'Featured on Home',
+              value: services.filter((s) => s.isFeatured).length,
+              color: 'text-[#0E6278]',
+            },
+            {
+              label: 'Active Treatments',
+              value: services.length,
+              color: 'text-emerald-600',
+            },
+          ].map((kpi, idx) => (
+            <div
+              key={kpi.label}
+              className={`rounded-2xl border border-sky-100 bg-white p-4 shadow-2xs sm:p-5 ${idx === 0 ? 'col-span-2 sm:col-span-1' : ''
+                }`}
+            >
+              <span className="text-xs font-semibold text-slate-500">{kpi.label}</span>
+              <div className={`mt-1 text-2xl font-extrabold sm:text-3xl ${kpi.color}`}>
+                {kpi.value}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 'inquiries' && (
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          {[
+            { label: 'Total Inquiries', value: inquiries.length, color: 'text-[#0B253A]' },
+            {
+              label: "Today's Inquiries",
+              value: inquiries.filter(
+                (i) => new Date(i.createdAt).toDateString() === new Date().toDateString()
+              ).length,
+              color: 'text-[#0E6278]',
+            },
+          ].map((kpi) => (
+            <div
+              key={kpi.label}
+              className="rounded-2xl border border-sky-100 bg-white p-4 shadow-2xs sm:p-5"
+            >
+              <span className="text-xs font-semibold text-slate-500">{kpi.label}</span>
+              <div className={`mt-1 text-2xl font-extrabold sm:text-3xl ${kpi.color}`}>
+                {kpi.value}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* TAB 0: DASHBOARD OVERVIEW */}
       {activeTab === 'overview' && (
-        <div className="mt-6 space-y-6">
+        <div className="mt-5 space-y-5 sm:mt-6 sm:space-y-6">
           {/* Quick Resource Cards */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="flex items-center justify-between rounded-[20px] border border-sky-100 bg-white p-6 shadow-2xs">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
+            <div className="flex items-center justify-between rounded-[20px] border border-sky-100 bg-white p-4 shadow-2xs sm:p-6">
               <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-[#0E6278]">
                   <Stethoscope className="h-6 w-6" />
@@ -374,7 +465,7 @@ export default function AdminDashboard() {
               </button>
             </div>
 
-            <div className="flex items-center justify-between rounded-[20px] border border-sky-100 bg-white p-6 shadow-2xs">
+            <div className="flex items-center justify-between rounded-[20px] border border-sky-100 bg-white p-4 shadow-2xs sm:p-6">
               <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-[#0EA5E9]">
                   <Sparkles className="h-6 w-6" />
@@ -397,7 +488,7 @@ export default function AdminDashboard() {
               </button>
             </div>
 
-            <div className="flex items-center justify-between rounded-[20px] border border-sky-100 bg-white p-6 shadow-2xs">
+            <div className="flex items-center justify-between rounded-[20px] border border-sky-100 bg-white p-4 shadow-2xs sm:p-6">
               <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-teal-600">
                   <Mail className="h-6 w-6" />
@@ -422,20 +513,21 @@ export default function AdminDashboard() {
           </div>
 
           {/* Recent Appointments Preview */}
-          <div className="rounded-[20px] border border-sky-100 bg-white p-6 shadow-2xs">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Calendar className="h-5 w-5 text-[#0E6278]" />
-                <h2 className="text-lg font-extrabold text-[#0B253A]">
+          <div className="rounded-[20px] border border-sky-100 bg-white p-4 shadow-2xs sm:p-6">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2">
+                <Calendar className="h-5 w-5 shrink-0 text-[#0E6278]" />
+                <h2 className="truncate text-base font-extrabold text-[#0B253A] sm:text-lg">
                   Recent Appointments
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveTab('appointments')}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#0E6278] hover:underline"
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold text-[#0E6278] hover:underline"
               >
-                View All Appointments <ArrowRight className="h-3.5 w-3.5" />
+                View All <span className="hidden sm:inline">Appointments</span>{' '}
+                <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
 
@@ -467,9 +559,8 @@ export default function AdminDashboard() {
 
                     <div className="flex items-center gap-3">
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-bold ${
-                          STATUS_BADGE[apt.status] || 'bg-slate-100 text-slate-700'
-                        }`}
+                        className={`rounded-full px-3 py-1 text-xs font-bold ${STATUS_BADGE[apt.status] || 'bg-slate-100 text-slate-700'
+                          }`}
                       >
                         {apt.status}
                       </span>
@@ -567,9 +658,8 @@ export default function AdminDashboard() {
                         <select
                           value={apt.status}
                           onChange={(e) => handleStatusChange(apt._id, e.target.value)}
-                          className={`rounded-full px-3 py-1 text-xs font-bold outline-none ${
-                            STATUS_BADGE[apt.status] || 'bg-slate-100 text-slate-700'
-                          }`}
+                          className={`rounded-full px-3 py-1 text-xs font-bold outline-none ${STATUS_BADGE[apt.status] || 'bg-slate-100 text-slate-700'
+                            }`}
                         >
                           {STATUS_OPTIONS.map((s) => (
                             <option key={s} value={s} className="bg-white text-slate-900">
@@ -653,9 +743,8 @@ export default function AdminDashboard() {
                             <select
                               value={apt.status}
                               onChange={(e) => handleStatusChange(apt._id, e.target.value)}
-                              className={`rounded-full px-3 py-1 text-xs font-bold outline-none ${
-                                STATUS_BADGE[apt.status] || 'bg-slate-100 text-slate-700'
-                              }`}
+                              className={`rounded-full px-3 py-1 text-xs font-bold outline-none ${STATUS_BADGE[apt.status] || 'bg-slate-100 text-slate-700'
+                                }`}
                             >
                               {STATUS_OPTIONS.map((s) => (
                                 <option
@@ -716,11 +805,10 @@ export default function AdminDashboard() {
 
             {docMsg.text && (
               <div
-                className={`mt-4 flex items-center gap-2 rounded-xl p-3 text-xs font-semibold ${
-                  docMsg.type === 'success'
+                className={`mt-4 flex items-center gap-2 rounded-xl p-3 text-xs font-semibold ${docMsg.type === 'success'
                     ? 'border border-emerald-200 bg-emerald-50 text-emerald-800'
                     : 'border border-red-200 bg-red-50 text-red-700'
-                }`}
+                  }`}
               >
                 {docMsg.type === 'success' && <CheckCircle2 className="h-4 w-4 shrink-0" />}
                 <span>{docMsg.text}</span>
@@ -804,11 +892,10 @@ export default function AdminDashboard() {
                       onClick={() =>
                         setDocForm((p) => ({ ...p, availabilityDays: preset }))
                       }
-                      className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
-                        docForm.availabilityDays === preset
+                      className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${docForm.availabilityDays === preset
                           ? 'bg-[#0E6278] text-white'
                           : 'border border-sky-200 bg-sky-50 text-slate-700 hover:bg-sky-100'
-                      }`}
+                        }`}
                     >
                       {preset}
                     </button>
@@ -970,11 +1057,10 @@ export default function AdminDashboard() {
 
             {serviceMsg.text && (
               <div
-                className={`mt-4 flex items-center gap-2 rounded-xl p-3 text-xs font-semibold ${
-                  serviceMsg.type === 'success'
+                className={`mt-4 flex items-center gap-2 rounded-xl p-3 text-xs font-semibold ${serviceMsg.type === 'success'
                     ? 'border border-emerald-200 bg-emerald-50 text-emerald-800'
                     : 'border border-red-200 bg-red-50 text-red-700'
-                }`}
+                  }`}
               >
                 {serviceMsg.type === 'success' && (
                   <CheckCircle2 className="h-4 w-4 shrink-0" />

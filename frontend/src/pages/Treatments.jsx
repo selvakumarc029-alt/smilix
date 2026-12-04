@@ -55,7 +55,7 @@ export default function Treatments() {
                   <img
                     src={treatment.image}
                     alt={treatment.title}
-                    className="h-64 w-full object-contain sm:h-72"
+                    className="h-64 w-full object-cover object-center sm:h-72"
                   />
                 </div>
 

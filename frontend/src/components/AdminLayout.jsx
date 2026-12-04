@@ -198,18 +198,18 @@ export default function AdminLayout({
       {/* Right Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Admin Header Bar */}
-        <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-sky-100 bg-white px-4 shadow-2xs sm:px-8">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-sky-100 bg-white px-4 shadow-2xs sm:h-20 sm:px-8">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open Sidebar"
-              className="rounded-xl border border-sky-200 bg-sky-50 p-2 text-[#0B253A] lg:hidden"
+              className="shrink-0 rounded-xl border border-sky-200 bg-sky-50 p-2 text-[#0B253A] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div>
-              <h1 className="text-xl font-extrabold text-[#0B253A] sm:text-2xl">
+            <div className="min-w-0">
+              <h1 className="truncate text-lg font-extrabold text-[#0B253A] sm:text-2xl">
                 {title}
               </h1>
               <p className="hidden text-xs text-slate-500 sm:block">
@@ -218,12 +218,12 @@ export default function AdminLayout({
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             {onRefresh && (
               <button
                 type="button"
                 onClick={onRefresh}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-2 text-xs font-bold text-[#0E6278] transition hover:bg-sky-100"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#0E6278] transition hover:bg-sky-100 sm:px-3.5 sm:py-2"
               >
                 <RefreshCw className="h-3.5 w-3.5" /> Refresh
               </button>

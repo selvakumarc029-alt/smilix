@@ -21,8 +21,8 @@ const FOOTER_SERVICES = [
 export default function Footer() {
   return (
     <footer className="bg-[#0A4A63] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16">
+        <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Brand */}
           <div className="lg:col-span-3">
             <Link to="/" className="flex items-center gap-3">
@@ -54,7 +54,7 @@ export default function Footer() {
           {/* Column 2: All Available Services */}
           <div className="lg:col-span-4">
             <h3 className="text-base font-bold text-white">Our Services</h3>
-            <div className="mt-4 flex flex-col gap-2.5 text-sm text-sky-100 sm:flex-row sm:gap-10">
+            <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs text-sky-100 sm:flex sm:flex-row sm:gap-10 sm:text-sm">
               <div className="flex flex-col gap-2.5">
                 {FOOTER_SERVICES.slice(0, 7).map((service) => (
                   <Link
