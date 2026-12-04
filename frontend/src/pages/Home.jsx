@@ -491,12 +491,12 @@ export default function Home() {
                 <div>
                   <Link
                     to={`/treatments/${t.slug}`}
-                    className="image-sheen block h-44 overflow-hidden rounded-xl bg-sky-50"
+                    className="image-sheen block h-52 overflow-hidden rounded-xl bg-white"
                   >
                     <img
                       src={t.image}
                       alt={t.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                     />
                   </Link>
                   <Link to={`/treatments/${t.slug}`}>

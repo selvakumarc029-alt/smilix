@@ -1,6 +1,19 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Eye, Plus, Search, Trash2 } from 'lucide-react';
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Eye,
+  Mail,
+  Plus,
+  Search,
+  Sparkles,
+  Stethoscope,
+  Trash2,
+  Upload,
+  X,
+} from 'lucide-react';
 import api from '../../api/api';
 import AdminLayout from '../../components/AdminLayout';
 
@@ -26,7 +39,7 @@ export default function AdminDashboard() {
     Cancelled: 0,
   });
 
-  const [activeTab, setActiveTab] = useState('appointments');
+  const [activeTab, setActiveTab] = useState('overview');
   const [search, setSearch] = useState('');
   const [dateFilter, setDateFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
@@ -40,9 +53,10 @@ export default function AdminDashboard() {
     specialization: '',
     availabilityDays: 'Mon – Sat',
     consultationHours: '10:00 AM – 2:00 PM & 4:30 PM – 8:00 PM',
-    image: '',
     bio: '',
   });
+  const [docImageFile, setDocImageFile] = useState(null);
+  const [docImagePreview, setDocImagePreview] = useState('');
   const [docMsg, setDocMsg] = useState({ type: '', text: '' });
   const [savingDoc, setSavingDoc] = useState(false);
 
@@ -52,9 +66,13 @@ export default function AdminDashboard() {
     shortDescription: '',
     fullDescription: '',
     duration: '30 - 60 mins',
-    benefits: '',
-    image: '',
   });
+  const [benefitInput, setBenefitInput] = useState('');
+  const [benefitsList, setBenefitsList] = useState([]);
+  const [stepInput, setStepInput] = useState('');
+  const [stepsList, setStepsList] = useState([]);
+  const [serviceImageFile, setServiceImageFile] = useState(null);
+  const [serviceImagePreview, setServiceImagePreview] = useState('');
   const [serviceMsg, setServiceMsg] = useState({ type: '', text: '' });
   const [savingService, setSavingService] = useState(false);
 
@@ -129,12 +147,54 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleDocImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setDocImageFile(file);
+    setDocImagePreview(URL.createObjectURL(file));
+  };
+
+  const handleServiceImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setServiceImageFile(file);
+    setServiceImagePreview(URL.createObjectURL(file));
+  };
+
+  const handleAddBenefit = () => {
+    const trimmed = benefitInput.trim();
+    if (!trimmed) return;
+    setBenefitsList((prev) => [...prev, trimmed]);
+    setBenefitInput('');
+  };
+
+  const handleAddStep = () => {
+    const trimmed = stepInput.trim();
+    if (!trimmed) return;
+    setStepsList((prev) => [...prev, trimmed]);
+    setStepInput('');
+  };
+
   const handleAddDoctor = async (e) => {
     e.preventDefault();
     setSavingDoc(true);
     setDocMsg({ type: '', text: '' });
     try {
-      const res = await api.post('/doctors', docForm);
+      const formData = new FormData();
+      formData.append('name', docForm.name);
+      formData.append('qualification', docForm.qualification);
+      formData.append('experienceYears', docForm.experienceYears);
+      formData.append('specialization', docForm.specialization);
+      formData.append('availabilityDays', docForm.availabilityDays);
+      formData.append('consultationHours', docForm.consultationHours);
+      formData.append('bio', docForm.bio);
+      if (docImageFile) {
+        formData.append('image', docImageFile);
+      }
+
+      const res = await api.post('/doctors', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
       setDocMsg({
         type: 'success',
         text: res.data?.message || 'Doctor added! Now live on Home & Doctors pages.',
@@ -146,9 +206,10 @@ export default function AdminDashboard() {
         specialization: '',
         availabilityDays: 'Mon – Sat',
         consultationHours: '10:00 AM – 2:00 PM & 4:30 PM – 8:00 PM',
-        image: '',
         bio: '',
       });
+      setDocImageFile(null);
+      setDocImagePreview('');
       fetchDoctors();
     } catch (err) {
       setDocMsg({
@@ -175,7 +236,28 @@ export default function AdminDashboard() {
     setSavingService(true);
     setServiceMsg({ type: '', text: '' });
     try {
-      const res = await api.post('/treatments', serviceForm);
+      const formData = new FormData();
+      formData.append('title', serviceForm.title);
+      formData.append('shortDescription', serviceForm.shortDescription);
+      formData.append('fullDescription', serviceForm.fullDescription);
+      formData.append('duration', serviceForm.duration);
+
+      const finalBenefits = benefitInput.trim()
+        ? [...benefitsList, benefitInput.trim()]
+        : benefitsList;
+      const finalSteps = stepInput.trim()
+        ? [...stepsList, stepInput.trim()]
+        : stepsList;
+
+      formData.append('benefits', JSON.stringify(finalBenefits));
+      formData.append('procedureSteps', JSON.stringify(finalSteps));
+      if (serviceImageFile) {
+        formData.append('image', serviceImageFile);
+      }
+
+      const res = await api.post('/treatments', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
       setServiceMsg({
         type: 'success',
         text: res.data?.message || 'Service added! Now live on Home & Treatments pages.',
@@ -185,9 +267,13 @@ export default function AdminDashboard() {
         shortDescription: '',
         fullDescription: '',
         duration: '30 - 60 mins',
-        benefits: '',
-        image: '',
       });
+      setBenefitsList([]);
+      setBenefitInput('');
+      setStepsList([]);
+      setStepInput('');
+      setServiceImageFile(null);
+      setServiceImagePreview('');
       fetchServices();
     } catch (err) {
       setServiceMsg({
@@ -216,6 +302,7 @@ export default function AdminDashboard() {
   };
 
   const pageTitleMap = {
+    overview: 'Dashboard Overview',
     appointments: 'Appointments Overview',
     doctors: 'Manage Doctors',
     services: 'Manage Dental Services',
@@ -258,6 +345,148 @@ export default function AdminDashboard() {
           </div>
         ))}
       </div>
+
+      {/* TAB 0: DASHBOARD OVERVIEW */}
+      {activeTab === 'overview' && (
+        <div className="mt-6 space-y-6">
+          {/* Quick Resource Cards */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="flex items-center justify-between rounded-[20px] border border-sky-100 bg-white p-6 shadow-2xs">
+              <div className="flex items-center gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-[#0E6278]">
+                  <Stethoscope className="h-6 w-6" />
+                </div>
+                <div>
+                  <span className="text-xs font-semibold text-slate-500">
+                    Specialist Doctors
+                  </span>
+                  <div className="text-2xl font-extrabold text-[#0B253A]">
+                    {doctors.length}
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab('doctors')}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0E6278] hover:underline"
+              >
+                Manage <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between rounded-[20px] border border-sky-100 bg-white p-6 shadow-2xs">
+              <div className="flex items-center gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-[#0EA5E9]">
+                  <Sparkles className="h-6 w-6" />
+                </div>
+                <div>
+                  <span className="text-xs font-semibold text-slate-500">
+                    Dental Services
+                  </span>
+                  <div className="text-2xl font-extrabold text-[#0B253A]">
+                    {services.length}
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab('services')}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0E6278] hover:underline"
+              >
+                Manage <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between rounded-[20px] border border-sky-100 bg-white p-6 shadow-2xs">
+              <div className="flex items-center gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-teal-600">
+                  <Mail className="h-6 w-6" />
+                </div>
+                <div>
+                  <span className="text-xs font-semibold text-slate-500">
+                    Contact Inquiries
+                  </span>
+                  <div className="text-2xl font-extrabold text-[#0B253A]">
+                    {inquiries.length}
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab('inquiries')}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0E6278] hover:underline"
+              >
+                View <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Recent Appointments Preview */}
+          <div className="rounded-[20px] border border-sky-100 bg-white p-6 shadow-2xs">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Calendar className="h-5 w-5 text-[#0E6278]" />
+                <h2 className="text-lg font-extrabold text-[#0B253A]">
+                  Recent Appointments
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab('appointments')}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0E6278] hover:underline"
+              >
+                View All Appointments <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            {appointments.length === 0 ? (
+              <p className="py-8 text-center text-sm text-slate-500">
+                No appointments booked yet.
+              </p>
+            ) : (
+              <div className="mt-4 divide-y divide-slate-100">
+                {appointments.slice(0, 5).map((apt) => (
+                  <div
+                    key={apt._id}
+                    className="flex flex-wrap items-center justify-between gap-3 py-3.5"
+                  >
+                    <div>
+                      <span className="text-xs font-bold text-teal-700">
+                        {apt.bookingId}
+                      </span>
+                      <div className="text-sm font-bold text-slate-900">
+                        {apt.patientName}{' '}
+                        <span className="font-normal text-slate-500">
+                          &bull; {apt.treatment}
+                        </span>
+                      </div>
+                      <div className="text-xs text-slate-500">
+                        {apt.appointmentDate} at {apt.appointmentTime} &bull; {apt.doctor}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`rounded-full px-3 py-1 text-xs font-bold ${
+                          STATUS_BADGE[apt.status] || 'bg-slate-100 text-slate-700'
+                        }`}
+                      >
+                        {apt.status}
+                      </span>
+                      <Link
+                        to={`/admin/appointments/${apt._id}`}
+                        className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100"
+                      >
+                        Details
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* TAB 1: APPOINTMENTS */}
       {activeTab === 'appointments' && (
@@ -563,60 +792,112 @@ export default function AdminDashboard() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Availability Days *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={docForm.availabilityDays}
-                    onChange={(e) =>
-                      setDocForm((p) => ({ ...p, availabilityDays: e.target.value }))
-                    }
-                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:bg-white"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Hours *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={docForm.consultationHours}
-                    onChange={(e) =>
-                      setDocForm((p) => ({ ...p, consultationHours: e.target.value }))
-                    }
-                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:bg-white"
-                  />
-                </div>
-              </div>
-
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-700">
-                  Profile Image URL (Optional)
+                  Availability Days *
                 </label>
+                <div className="mb-2 flex flex-wrap gap-1.5">
+                  {['Mon – Sat', 'Mon – Fri', 'Tue – Sun', 'All Days'].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() =>
+                        setDocForm((p) => ({ ...p, availabilityDays: preset }))
+                      }
+                      className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+                        docForm.availabilityDays === preset
+                          ? 'bg-[#0E6278] text-white'
+                          : 'border border-sky-200 bg-sky-50 text-slate-700 hover:bg-sky-100'
+                      }`}
+                    >
+                      {preset}
+                    </button>
+                  ))}
+                </div>
                 <input
                   type="text"
-                  value={docForm.image}
-                  onChange={(e) => setDocForm((p) => ({ ...p, image: e.target.value }))}
-                  placeholder="https://... (leave blank for default)"
+                  required
+                  value={docForm.availabilityDays}
+                  onChange={(e) =>
+                    setDocForm((p) => ({ ...p, availabilityDays: e.target.value }))
+                  }
+                  placeholder="e.g. Mon – Sat"
                   className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:bg-white"
                 />
               </div>
 
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-700">
-                  Short Bio *
+                  Consultation Hours *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={docForm.consultationHours}
+                  onChange={(e) =>
+                    setDocForm((p) => ({ ...p, consultationHours: e.target.value }))
+                  }
+                  placeholder="10:00 AM – 2:00 PM & 4:30 PM – 8:00 PM"
+                  className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:bg-white"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  Upload Doctor Profile Photo *
+                </label>
+                {docImagePreview ? (
+                  <div className="flex items-center gap-4 rounded-xl border border-sky-200 bg-sky-50/40 p-3">
+                    <img
+                      src={docImagePreview}
+                      alt="Doctor preview"
+                      className="h-16 w-16 rounded-xl object-cover object-top"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-bold text-slate-800">
+                        {docImageFile?.name}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDocImageFile(null);
+                          setDocImagePreview('');
+                        }}
+                        className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:underline"
+                      >
+                        <X className="h-3.5 w-3.5" /> Remove Photo
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-sky-200 bg-sky-50/30 px-4 py-5 text-center transition hover:border-teal-500 hover:bg-sky-50">
+                    <Upload className="h-6 w-6 text-[#0E6278]" />
+                    <span className="mt-1.5 text-xs font-bold text-[#0B253A]">
+                      Click to upload doctor photo
+                    </span>
+                    <span className="mt-0.5 text-[11px] text-slate-500">
+                      JPG, PNG or WEBP (Max 5MB)
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleDocImageChange}
+                      className="hidden"
+                    />
+                  </label>
+                )}
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  Detailed Clinical Bio *
                 </label>
                 <textarea
-                  rows="3"
+                  rows="4"
                   required
                   value={docForm.bio}
                   onChange={(e) => setDocForm((p) => ({ ...p, bio: e.target.value }))}
-                  placeholder="Clinical background & expertise..."
+                  placeholder="Describe clinical background, degrees, and patient care approach..."
                   className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:bg-white"
                 />
               </div>
@@ -737,62 +1018,183 @@ export default function AdminDashboard() {
 
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-700">
-                  Full Description (Optional)
+                  Full Clinical Overview *
                 </label>
                 <textarea
                   rows="3"
+                  required
                   value={serviceForm.fullDescription}
                   onChange={(e) =>
                     setServiceForm((p) => ({ ...p, fullDescription: e.target.value }))
                   }
-                  placeholder="Detailed overview for treatment detail page..."
+                  placeholder="Detailed clinical explanation for the Treatments & Detail pages..."
                   className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:bg-white"
                 />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Duration
-                  </label>
-                  <input
-                    type="text"
-                    value={serviceForm.duration}
-                    onChange={(e) =>
-                      setServiceForm((p) => ({ ...p, duration: e.target.value }))
-                    }
-                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:bg-white"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Image URL (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={serviceForm.image}
-                    onChange={(e) =>
-                      setServiceForm((p) => ({ ...p, image: e.target.value }))
-                    }
-                    placeholder="/images/..."
-                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:bg-white"
-                  />
-                </div>
               </div>
 
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-700">
-                  Key Benefits (comma separated)
+                  Estimated Duration *
                 </label>
                 <input
                   type="text"
-                  value={serviceForm.benefits}
+                  required
+                  value={serviceForm.duration}
                   onChange={(e) =>
-                    setServiceForm((p) => ({ ...p, benefits: e.target.value }))
+                    setServiceForm((p) => ({ ...p, duration: e.target.value }))
                   }
-                  placeholder="Painless, Same-day visit, Digital scan"
+                  placeholder="e.g. 45 - 60 mins"
                   className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-3.5 py-2.5 text-sm outline-none focus:border-teal-600 focus:bg-white"
                 />
+              </div>
+
+              {/* Upload Service Image */}
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  Upload Service Image *
+                </label>
+                {serviceImagePreview ? (
+                  <div className="flex items-center gap-4 rounded-xl border border-sky-200 bg-sky-50/40 p-3">
+                    <img
+                      src={serviceImagePreview}
+                      alt="Service preview"
+                      className="h-16 w-20 rounded-xl object-cover"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-bold text-slate-800">
+                        {serviceImageFile?.name}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setServiceImageFile(null);
+                          setServiceImagePreview('');
+                        }}
+                        className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:underline"
+                      >
+                        <X className="h-3.5 w-3.5" /> Remove Image
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-sky-200 bg-sky-50/30 px-4 py-5 text-center transition hover:border-teal-500 hover:bg-sky-50">
+                    <Upload className="h-6 w-6 text-[#0E6278]" />
+                    <span className="mt-1.5 text-xs font-bold text-[#0B253A]">
+                      Click to upload treatment image
+                    </span>
+                    <span className="mt-0.5 text-[11px] text-slate-500">
+                      JPG, PNG or WEBP (Max 5MB)
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleServiceImageChange}
+                      className="hidden"
+                    />
+                  </label>
+                )}
+              </div>
+
+              {/* Dynamic Key Benefits Builder */}
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  Key Benefits
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={benefitInput}
+                    onChange={(e) => setBenefitInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleAddBenefit();
+                      }
+                    }}
+                    placeholder="e.g. Painless laser procedure"
+                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-3.5 py-2 text-sm outline-none focus:border-teal-600 focus:bg-white"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddBenefit}
+                    className="shrink-0 rounded-xl bg-sky-100 px-3.5 py-2 text-xs font-bold text-[#0E6278] hover:bg-sky-200"
+                  >
+                    + Add
+                  </button>
+                </div>
+                {benefitsList.length > 0 && (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {benefitsList.map((b, i) => (
+                      <span
+                        key={i}
+                        className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800"
+                      >
+                        {b}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setBenefitsList((prev) => prev.filter((_, idx) => idx !== i))
+                          }
+                          className="text-teal-600 hover:text-rose-600"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Dynamic Procedure Steps Builder */}
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  Procedure Steps (Step-by-Step)
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={stepInput}
+                    onChange={(e) => setStepInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleAddStep();
+                      }
+                    }}
+                    placeholder="e.g. 3D Digital X-Ray Scan"
+                    className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-3.5 py-2 text-sm outline-none focus:border-teal-600 focus:bg-white"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddStep}
+                    className="shrink-0 rounded-xl bg-sky-100 px-3.5 py-2 text-xs font-bold text-[#0E6278] hover:bg-sky-200"
+                  >
+                    + Step
+                  </button>
+                </div>
+                {stepsList.length > 0 && (
+                  <div className="mt-2 space-y-1.5">
+                    {stepsList.map((s, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center justify-between rounded-xl bg-sky-50 px-3 py-1.5 text-xs font-semibold text-slate-700"
+                      >
+                        <span>
+                          Step {i + 1}: {s}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setStepsList((prev) => prev.filter((_, idx) => idx !== i))
+                          }
+                          className="text-slate-400 hover:text-rose-600"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <button

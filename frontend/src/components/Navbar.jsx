@@ -87,7 +87,7 @@ export default function Navbar() {
               Smilix
             </span>
             <span className="mt-1 block text-xs font-semibold text-slate-600">
-              Dental Multispeciality Hospital
+              crafting healthy smiles
             </span>
           </div>
         </Link>

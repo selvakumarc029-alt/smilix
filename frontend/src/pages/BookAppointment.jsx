@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   CalendarCheck2,
+  Check,
   CheckCircle2,
   ClipboardCheck,
   ShieldCheck,
@@ -47,7 +48,7 @@ export default function BookAppointment() {
     message: '',
   });
 
-  const [submitting, setSubmitting] = useState(false);
+  const [btnState, setBtnState] = useState('idle'); // 'idle' | 'loading' | 'success'
   const [errorMsg, setErrorMsg] = useState('');
   const [confirmedBooking, setConfirmedBooking] = useState(null);
 
@@ -88,19 +89,27 @@ export default function BookAppointment() {
       return;
     }
 
-    setSubmitting(true);
+    setBtnState('loading');
     try {
-      const res = await api.post('/appointments', form);
+      const [res] = await Promise.all([
+        api.post('/appointments', form),
+        new Promise((resolve) => setTimeout(resolve, 950)),
+      ]);
       if (res.data?.success) {
-        setConfirmedBooking(res.data.data);
+        setBtnState('success');
+        setTimeout(() => {
+          setConfirmedBooking(res.data.data);
+          setBtnState('idle');
+        }, 850);
+      } else {
+        setBtnState('idle');
       }
     } catch (err) {
+      setBtnState('idle');
       setErrorMsg(
         err.response?.data?.message ||
           'Could not complete booking. Please check your details and try again.'
       );
-    } finally {
-      setSubmitting(false);
     }
   };
 
@@ -376,14 +385,60 @@ export default function BookAppointment() {
                 </div>
               </div>
 
-              <BlobButton
-                type="submit"
-                disabled={submitting}
-                className="mt-7 w-full px-6 py-4 text-base font-semibold shadow-md shadow-teal-600/20"
-              >
-                <CalendarCheck2 className="h-5 w-5" />
-                {submitting ? 'Confirming Appointment...' : 'Confirm Appointment'}
-              </BlobButton>
+              <div className="mt-7 flex justify-center">
+                <button
+                  type="submit"
+                  disabled={btnState !== 'idle'}
+                  aria-label="Confirm Appointment"
+                  className={`relative flex h-14 items-center justify-center overflow-hidden rounded-full font-bold transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    btnState === 'loading'
+                      ? 'w-14 bg-white shadow-md'
+                      : btnState === 'success'
+                      ? 'w-full bg-[#0EA5E9] text-white shadow-lg shadow-[#0EA5E9]/30'
+                      : 'w-full bg-[#0E6278] text-white shadow-lg shadow-[#0E6278]/25 hover:bg-[#0B4F61]'
+                  }`}
+                >
+                  {btnState === 'idle' && (
+                    <span className="inline-flex items-center gap-2 text-base">
+                      <CalendarCheck2 className="h-5 w-5" />
+                      Confirm Appointment
+                    </span>
+                  )}
+
+                  {btnState === 'loading' && (
+                    <svg
+                      viewBox="0 0 56 56"
+                      className="h-14 w-14"
+                      aria-hidden="true"
+                    >
+                      <circle
+                        cx="28"
+                        cy="28"
+                        r="24"
+                        fill="none"
+                        stroke="#E2E8F0"
+                        strokeWidth="3.5"
+                      />
+                      <circle
+                        cx="28"
+                        cy="28"
+                        r="24"
+                        fill="none"
+                        stroke="#0EA5E9"
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                        strokeDasharray="150.8"
+                        strokeDashoffset="150.8"
+                        className="confirm-ring-svg"
+                      />
+                    </svg>
+                  )}
+
+                  {btnState === 'success' && (
+                    <Check className="confirm-check-icon h-7 w-7 stroke-[3] text-white" />
+                  )}
+                </button>
+              </div>
             </form>
 
             {/* Right 4-Step Dental Process Timeline */}

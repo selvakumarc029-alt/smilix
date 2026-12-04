@@ -48,14 +48,14 @@ export default function Treatments() {
                 className="grid grid-cols-1 items-center gap-8 rounded-[24px] border border-teal-600/20 bg-white p-6 shadow-sm transition hover:border-teal-600/50 hover:shadow-lg lg:grid-cols-12 lg:p-8"
               >
                 <div
-                  className={`image-sheen overflow-hidden rounded-2xl lg:col-span-5 ${
+                  className={`image-sheen overflow-hidden rounded-2xl bg-white lg:col-span-5 ${
                     idx % 2 === 1 ? 'lg:order-2' : ''
                   }`}
                 >
                   <img
                     src={treatment.image}
                     alt={treatment.title}
-                    className="h-64 w-full object-cover sm:h-72"
+                    className="h-64 w-full object-contain sm:h-72"
                   />
                 </div>
 

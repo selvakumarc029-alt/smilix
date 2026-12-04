@@ -32,7 +32,7 @@ export default function Footer() {
                   Smilix
                 </span>
                 <span className="mt-0.5 block text-xs font-medium text-sky-100">
-                  Dental Multispeciality Hospital
+                  crafting healthy smiles
                 </span>
               </div>
             </Link>

@@ -2,6 +2,7 @@ const express = require('express');
 const { body, validationResult } = require('express-validator');
 const Doctor = require('../models/Doctor');
 const { protectAdmin } = require('../middleware/auth');
+const upload = require('../middleware/upload');
 
 const router = express.Router();
 
@@ -49,6 +50,7 @@ router.get('/:slug', async (req, res, next) => {
 router.post(
   '/',
   protectAdmin,
+  upload.single('image'),
   [
     body('name').trim().isLength({ min: 2 }).withMessage('Doctor name is required.'),
     body('qualification').trim().notEmpty().withMessage('Qualification is required.'),
@@ -87,6 +89,8 @@ router.post(
         slug = `${slug}-${Date.now().toString().slice(-4)}`;
       }
 
+      const uploadedImage = req.file ? `/uploads/${req.file.filename}` : null;
+
       const doctor = await Doctor.create({
         name: name.trim(),
         slug,
@@ -97,9 +101,10 @@ router.post(
         consultationHours: consultationHours.trim(),
         bio: bio.trim(),
         image:
-          image && image.trim()
+          uploadedImage ||
+          (image && image.trim()
             ? image.trim()
-            : 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80',
+            : 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80'),
         isFeatured: true,
       });
 

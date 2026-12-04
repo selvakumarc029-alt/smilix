@@ -2,6 +2,7 @@ const express = require('express');
 const { body, validationResult } = require('express-validator');
 const Treatment = require('../models/Treatment');
 const { protectAdmin } = require('../middleware/auth');
+const upload = require('../middleware/upload');
 
 const router = express.Router();
 
@@ -50,6 +51,7 @@ router.get('/:slug', async (req, res, next) => {
 router.post(
   '/',
   protectAdmin,
+  upload.single('image'),
   [
     body('title').trim().isLength({ min: 2 }).withMessage('Service title is required.'),
     body('shortDescription')
@@ -72,6 +74,7 @@ router.post(
         shortDescription,
         fullDescription,
         benefits,
+        procedureSteps,
         duration,
         image,
       } = req.body;
@@ -83,14 +86,29 @@ router.post(
       }
 
       const count = await Treatment.countDocuments();
-      const parsedBenefits = Array.isArray(benefits)
-        ? benefits.filter(Boolean)
-        : typeof benefits === 'string'
-        ? benefits
-            .split(',')
-            .map((b) => b.trim())
-            .filter(Boolean)
-        : [];
+
+      const parseList = (val) => {
+        if (Array.isArray(val)) return val.map((x) => String(x).trim()).filter(Boolean);
+        if (typeof val === 'string') {
+          try {
+            const parsed = JSON.parse(val);
+            if (Array.isArray(parsed)) {
+              return parsed.map((x) => String(x).trim()).filter(Boolean);
+            }
+          } catch {
+            // fallback to comma/newline separated
+          }
+          return val
+            .split(/[\n,]+/)
+            .map((x) => x.trim())
+            .filter(Boolean);
+        }
+        return [];
+      };
+
+      const parsedBenefits = parseList(benefits);
+      const parsedSteps = parseList(procedureSteps);
+      const uploadedImage = req.file ? `/uploads/${req.file.filename}` : null;
 
       const treatment = await Treatment.create({
         title: title.trim(),
@@ -104,11 +122,13 @@ router.post(
           parsedBenefits.length > 0
             ? parsedBenefits
             : ['Performed by MDS specialists', 'Digital clinical precision'],
+        procedureSteps: parsedSteps,
         duration: duration && duration.trim() ? duration.trim() : '30 - 60 mins',
         image:
-          image && image.trim()
+          uploadedImage ||
+          (image && image.trim()
             ? image.trim()
-            : 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=80',
+            : 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=80'),
         isFeatured: true,
         order: count + 1,
       });

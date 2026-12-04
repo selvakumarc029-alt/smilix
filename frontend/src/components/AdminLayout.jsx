@@ -84,21 +84,36 @@ export default function AdminLayout({
 
         {/* Navigation */}
         <nav className="mt-5 space-y-1.5 px-3">
-          <Link
-            to="/admin"
-            onClick={() => {
-              if (onTabChange) onTabChange('appointments');
-              setSidebarOpen(false);
-            }}
-            className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
-              activeTab === 'overview'
-                ? 'bg-[#0E6278] text-white shadow-sm'
-                : 'text-slate-300 hover:bg-white/10 hover:text-white'
-            }`}
-          >
-            <LayoutDashboard className="h-4 w-4" />
-            <span>Dashboard</span>
-          </Link>
+          {onTabChange ? (
+            <button
+              type="button"
+              onClick={() => {
+                onTabChange('overview');
+                setSidebarOpen(false);
+              }}
+              className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold transition ${
+                activeTab === 'overview'
+                  ? 'bg-[#0E6278] text-white shadow-sm'
+                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <LayoutDashboard className="h-4 w-4" />
+              <span>Dashboard</span>
+            </button>
+          ) : (
+            <Link
+              to="/admin"
+              onClick={() => setSidebarOpen(false)}
+              className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
+                activeTab === 'overview'
+                  ? 'bg-[#0E6278] text-white shadow-sm'
+                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <LayoutDashboard className="h-4 w-4" />
+              <span>Dashboard</span>
+            </Link>
+          )}
 
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
