@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Lock, LogIn, Sparkles } from 'lucide-react';
+import { ArrowLeft, Lock, LogIn } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import BlobButton from '../../components/BlobButton';
 
@@ -8,8 +8,8 @@ export default function AdminLogin() {
   const { login, admin } = useAuth();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState('admin@smilixdental.com');
-  const [password, setPassword] = useState('Smilix@2026');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -71,6 +71,7 @@ export default function AdminLogin() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter admin email"
               className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-4 py-3 text-sm outline-none focus:border-teal-600 focus:bg-white"
             />
           </div>
@@ -84,6 +85,7 @@ export default function AdminLogin() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter password"
               className="w-full rounded-xl border border-sky-200 bg-sky-50/30 px-4 py-3 text-sm outline-none focus:border-teal-600 focus:bg-white"
             />
           </div>
@@ -97,18 +99,6 @@ export default function AdminLogin() {
             {loading ? 'Signing In...' : 'Sign In to Dashboard'}
           </BlobButton>
         </form>
-
-        <div className="mt-6 rounded-xl border border-sky-100 bg-sky-50 p-3.5 text-xs text-slate-600">
-          <div className="flex items-center gap-1.5 font-bold text-teal-700">
-            <Sparkles className="h-3.5 w-3.5" /> Demo Admin Credentials
-          </div>
-          <p className="mt-1">
-            Email: <code className="font-semibold">admin@smilixdental.com</code>
-          </p>
-          <p>
-            Password: <code className="font-semibold">Smilix@2026</code>
-          </p>
-        </div>
       </div>
     </div>
   );

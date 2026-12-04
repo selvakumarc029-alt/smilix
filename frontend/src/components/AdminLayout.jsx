@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Calendar,
-  ExternalLink,
   LayoutDashboard,
   LogOut,
   Mail,
@@ -26,7 +25,7 @@ export default function AdminLayout({
   servicesCount,
   children,
 }) {
-  const { admin, logout } = useAuth();
+  const { logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const navItems = [
@@ -60,7 +59,7 @@ export default function AdminLayout({
     <div className="flex h-full flex-col justify-between bg-[#0B253A] text-white">
       <div>
         {/* Brand */}
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
+        <div className="flex h-20 items-center justify-between border-b border-white/10 px-5">
           <Link to="/admin" className="flex items-center gap-2.5">
             <SmilixToothLogo light />
             <div>
@@ -157,29 +156,11 @@ export default function AdminLayout({
               </Link>
             );
           })}
-
-          <div className="my-3 border-t border-white/10" />
-
-          <Link
-            to="/"
-            className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-sky-300 transition hover:bg-white/10 hover:text-white"
-          >
-            <ExternalLink className="h-4 w-4" />
-            <span>View Public Website</span>
-          </Link>
         </nav>
       </div>
 
-      {/* Bottom Admin Info + Logout */}
+      {/* Bottom Sign Out */}
       <div className="border-t border-white/10 p-4">
-        <div className="mb-3 rounded-xl bg-white/5 px-3.5 py-2.5">
-          <div className="truncate text-xs font-bold text-white">
-            {admin?.name || 'Smilix Admin'}
-          </div>
-          <div className="truncate text-[11px] text-slate-400">
-            {admin?.email || 'admin@smilixdental.com'}
-          </div>
-        </div>
         <button
           type="button"
           onClick={logout}
@@ -217,7 +198,7 @@ export default function AdminLayout({
       {/* Right Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Admin Header Bar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-sky-100 bg-white px-4 py-3.5 shadow-2xs sm:px-8">
+        <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-sky-100 bg-white px-4 shadow-2xs sm:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
