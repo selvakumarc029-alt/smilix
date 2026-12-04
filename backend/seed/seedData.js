@@ -75,8 +75,7 @@ const TREATMENTS_DATA = [
       'Desensitizing Mineral Finish & Shade Review',
     ],
     duration: '45 mins',
-    image:
-      'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=80',
+    image: '/images/teeth-whitening.jpg',
     iconName: 'Sparkles',
     isFeatured: true,
     order: 3,
@@ -127,8 +126,7 @@ const TREATMENTS_DATA = [
       'Precision Bonding of Custom Porcelain Veneers',
     ],
     duration: '2 - 3 Visits',
-    image:
-      'https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=900&q=80',
+    image: '/images/smile-makeover.jpg',
     iconName: 'Star',
     isFeatured: true,
     order: 5,
@@ -153,8 +151,7 @@ const TREATMENTS_DATA = [
       'Fun Brushing & Nutrition Guidance for Parents & Kids',
     ],
     duration: '30 - 45 mins',
-    image:
-      'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80',
+    image: '/images/kids-dentistry.jpg',
     iconName: 'HeartHandshake',
     isFeatured: true,
     order: 6,
@@ -179,8 +176,7 @@ const TREATMENTS_DATA = [
       'Bite Check & High-Gloss Finishing',
     ],
     duration: '45 - 60 mins',
-    image:
-      'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80',
+    image: '/images/cosmetic-dentistry.jpg',
     iconName: 'Wand2',
     isFeatured: true,
     order: 7,
@@ -205,8 +201,7 @@ const TREATMENTS_DATA = [
       'Suturing (if needed) & Post-Op Recovery Instructions',
     ],
     duration: '30 - 60 mins',
-    image:
-      'https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=900&q=80',
+    image: '/images/tooth-extraction.jpg',
     iconName: 'Stethoscope',
     isFeatured: true,
     order: 8,
@@ -231,8 +226,7 @@ const TREATMENTS_DATA = [
       'Final Precision Cementation',
     ],
     duration: '2 Visits',
-    image:
-      'https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=900&q=80',
+    image: '/images/crowns-and-bridges.jpg',
     iconName: 'Crown',
     isFeatured: true,
     order: 9,
@@ -257,8 +251,7 @@ const TREATMENTS_DATA = [
       'Bite Adjustment & High-Gloss Polish',
     ],
     duration: '30 - 45 mins',
-    image:
-      'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80',
+    image: '/images/tooth-fillings.jpg',
     iconName: 'CheckCircle',
     isFeatured: true,
     order: 10,
@@ -283,8 +276,7 @@ const TREATMENTS_DATA = [
       'Final Denture Delivery & Fit Adjustments',
     ],
     duration: '3 - 4 Visits',
-    image:
-      'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80',
+    image: '/images/dentures.jpg',
     iconName: 'Smile',
     isFeatured: true,
     order: 11,
@@ -309,8 +301,7 @@ const TREATMENTS_DATA = [
       'Immediate Recovery with Minimal Downtime',
     ],
     duration: '30 - 45 mins',
-    image:
-      'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=80',
+    image: '/images/laser-dentistry.jpg',
     iconName: 'Zap',
     isFeatured: true,
     order: 12,
@@ -335,8 +326,7 @@ const TREATMENTS_DATA = [
       'Oral Hygiene & Brushing Guidance',
     ],
     duration: '30 mins',
-    image:
-      'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=80',
+    image: '/images/teeth-cleaning.jpg',
     iconName: 'Sparkles',
     isFeatured: true,
     order: 13,
